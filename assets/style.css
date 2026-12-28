@@ -1,0 +1,31 @@
+
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f7f6f2;color:#20212b;font:17px/1.75 system-ui,-apple-system,"Noto Sans CJK TC","Noto Sans CJK SC",sans-serif}
+html[lang=zh-Hans] body{font-family:system-ui,-apple-system,"Noto Sans CJK SC",sans-serif}
+a{color:#4936b5;text-underline-offset:3px}header{background:#171625;color:white}nav,.hero,main,footer{max-width:1120px;margin:auto;padding:22px 24px}
+nav{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;padding-top:16px;padding-bottom:16px}
+.brand{font-weight:800;color:white;text-decoration:none;font-size:20px}.switch{display:flex;gap:6px;flex-wrap:wrap}
+.switch a{color:#fff;text-decoration:none;border:1px solid #ffffff40;border-radius:30px;padding:5px 13px;font-size:14px}
+.switch a[aria-current=page]{background:#fff;color:#171625;border-color:#fff}
+.hero{padding-top:52px;padding-bottom:30px}h1{font-size:clamp(32px,5vw,54px);line-height:1.2;letter-spacing:-.8px;margin:12px 0 20px}
+h2{font-size:28px;line-height:1.35;margin:0 0 14px}h3{font-size:21px;line-height:1.4;margin:8px 0 12px}
+.lead{font-size:20px;color:#51515f;max-width:800px}.eyebrow{font-size:14px;letter-spacing:.08em;font-weight:700;color:#5945bd;text-transform:uppercase}
+main{padding-top:0}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.card{background:white;border:1px solid #e5e2da;border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.card>img{width:100%;height:260px;object-fit:contain;background:#1d1b2b}.cardbody{padding:22px 24px 24px}.card p{color:#555563;margin:0 0 18px}
+.card a.read{margin-top:auto;font-weight:700}.crumb{font-size:14px}.article{max-width:850px;margin:auto}
+figure{margin:28px 0}figure img,video{display:block;width:100%;height:auto;border-radius:14px;background:#171625}
+figcaption{font-size:14px;color:#62616c;margin-top:8px}.toc,.section,.faq{background:#fff;border:1px solid #e5e2da;border-radius:16px;padding:24px 28px;margin:20px 0}
+.toc ol{margin:8px 0 0;padding-left:24px}.toc li{margin:5px 0}.section p{margin:0}
+.cta{background:#211d38;color:#fff;border-radius:20px;padding:32px;margin:36px 0}.cta p{color:#e0ddec}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}.btn{display:inline-block;padding:11px 20px;border-radius:10px;background:#c8baff;color:#1b1535;text-decoration:none;font-weight:700;border:1px solid transparent}
+.btn.secondary{background:transparent;color:white;border-color:#ffffff70}.btn.disabled{background:#4b465e;color:#fff;cursor:default}
+.video-controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:12px 0}.video-controls button,.video-controls select{font:inherit;font-size:15px;padding:7px 12px;border:1px solid #cbc7d5;border-radius:8px;background:white;color:#222;cursor:pointer}
+.video-controls button[aria-pressed=true]{background:#4936b5;color:#fff;border-color:#4936b5}
+video.vertical{max-width:360px;margin:auto}.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}.pair figure{margin:16px 0}
+details{border-top:1px solid #e5e2da;padding:12px 0}summary{font-weight:700;cursor:pointer}details p{margin:10px 0 0}
+footer{border-top:1px solid #dedbd2;color:#62616c;font-size:14px;margin-top:40px}.disclosure{font-size:14px;color:#62616c}
+.compare{position:relative;overflow:hidden;border-radius:14px;background:#171625;aspect-ratio:16/9}.compare img{position:absolute;inset:0;width:100%;height:100%;border-radius:0}
+.range{width:100%;margin:16px 0;accent-color:#4936b5}.calc{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.calc label{font-size:15px;font-weight:600}.calc input{display:block;width:100%;padding:10px;border:1px solid #bbb7c6;border-radius:8px;font:inherit;margin-top:5px}
+.checklist{list-style:none;padding:0}.checklist li{margin:10px 0}.checklist label{display:flex;gap:10px;align-items:flex-start}.checklist input{width:20px;height:20px;margin-top:5px;accent-color:#4936b5}
+@media(max-width:700px){body{font-size:16px}nav,.hero,main,footer{padding-left:16px;padding-right:16px}.hero{padding-top:30px}.cards{grid-template-columns:1fr}.card>img{height:230px}.toc,.section,.faq{padding:20px}.cta{padding:24px}.pair{grid-template-columns:1fr}.calc{grid-template-columns:1fr}h2{font-size:24px}}
+@media print{header,footer,.cta,.video-controls{display:none}body{background:white}}
