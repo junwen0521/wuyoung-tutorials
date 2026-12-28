@@ -1,0 +1,60 @@
+name: Extract tutorial site (one-shot)
+on:
+  push:
+    branches: [main]
+    paths:
+      - '_deploy_site_1.zip'
+      - '_deploy_site_2.zip'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: extract-tutorial-site
+  cancel-in-progress: false
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract and verify
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib, json, zipfile
+          from pathlib import Path, PurePosixPath
+
+          archives = json.loads(Path('_deploy_archives.json').read_text())
+          manifest = json.loads(Path('_deploy_manifest.json').read_text())
+          content = {}
+          for archive, expected in archives.items():
+              data = Path(archive).read_bytes()
+              assert hashlib.sha256(data).hexdigest() == expected, archive
+              with zipfile.ZipFile(archive) as z:
+                  for item in z.infolist():
+                      name = item.filename
+                      p = PurePosixPath(name)
+                      assert not p.is_absolute() and '..' not in p.parts and '.git' not in p.parts, name
+                      assert name in manifest and name not in content, name
+                      content[name] = z.read(item)
+          assert set(content) == set(manifest)
+          for name, data in content.items():
+              assert hashlib.sha256(data).hexdigest() == manifest[name], name
+          for name, data in content.items():
+              dest = Path(name)
+              dest.parent.mkdir(parents=True, exist_ok=True)
+              dest.write_bytes(data)
+          print('Extracted and verified', len(content), 'site files')
+          PY
+      - name: Commit site and remove temporary files
+        run: |
+          set -euo pipefail
+          git add -A -- .nojekyll index.html robots.txt sitemap.xml assets media subtitles en zh-TW zh-CN
+          git rm -q _deploy_site_1.zip _deploy_site_2.zip _deploy_archives.json _deploy_manifest.json .github/workflows/extract-site.yml
+          if [ -f README.md ]; then git rm -q README.md; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Extract and verify trilingual tutorial site"
+          git push
