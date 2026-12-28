@@ -1,0 +1,48 @@
+name: Decode new game tutorial screenshots (one-shot)
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/decode-game-tutorials.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: decode-game-tutorials
+  cancel-in-progress: false
+
+jobs:
+  decode:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Decode and verify
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import base64, hashlib
+          from pathlib import Path
+
+          decoded = {}
+          for line in Path('_deploy_game_tutorials_b64/SHA256SUMS').read_text().splitlines():
+              expected, name = line.split('  ', 1)
+              assert name.startswith('assets/') and '..' not in Path(name).parts
+              data = base64.b64decode(Path('_deploy_game_tutorials_b64/' + name + '.b64').read_text().strip(), validate=True)
+              assert hashlib.sha256(data).hexdigest() == expected, name
+              assert data[:4] == b'RIFF' and data[8:12] == b'WEBP', name
+              decoded[name] = data
+          for name, data in decoded.items():
+              Path(name).write_bytes(data)
+          print('Verified', len(decoded), 'images')
+          PY
+      - name: Commit images and remove temporary files
+        run: |
+          set -euo pipefail
+          while read -r hash name; do git add -- "$name"; done < _deploy_game_tutorials_b64/SHA256SUMS
+          git rm -r -q _deploy_game_tutorials_b64 .github/workflows/decode-game-tutorials.yml
+          git config user.name "Zhang Jun Wen"
+          git config user.email "191645613+junwen0521@users.noreply.github.com"
+          git commit -m "Decode new game tutorial screenshots and remove temporary files"
+          git push
